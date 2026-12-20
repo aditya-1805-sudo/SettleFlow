@@ -13,4 +13,8 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> invalidCred(AuthenticationException ex){
         return new ResponseEntity<>(ex.getMessage(),HttpStatus.valueOf(400));
     }
+    @ExceptionHandler(TokenReuseException.class)
+    public ResponseEntity<String> tokenReuse(TokenReuseException ex){
+        return new ResponseEntity<>(ex.getMessage(),HttpStatus.valueOf(401));
+    }
 }
